@@ -67,8 +67,17 @@
 
 #macro(displayExecutionForm)
   #set ($discard = $xwiki.jsx.use('QA.ExecutionAddSheet'))
+  ## The content of the HTML macro below is parsed as wiki syntax before being used as HTML, so the values inserted
+  ## in it are escaped for HTML first, then for wiki syntax.
+  #set ($syntax = $services.rendering.resolveSyntax($xwiki.currentContentSyntaxId))
+  #set ($escapedFormAction = $services.rendering.escape($escapetool.xml($doc.getURL('get')), $syntax))
+  #set ($escapedTestName = $services.rendering.escape($escapetool.xml($doc.fullName), $syntax))
+  ## The reference is a parameter of a wiki macro, so it is only escaped for wiki syntax.
+  #set ($testReference = $services.model.serialize($doc.documentReference))
+  #set ($escapedTestReference = $services.rendering.escape($testReference, $syntax))
+  #set ($escapedUser = $services.rendering.escape($escapetool.xml("$!object.getProperty('user').value"), $syntax))
   {{html wiki="true"}}
-  &lt;form class="xform" action="$doc.getURL('get', $request.queryString)"&gt;
+  &lt;form class="xform" action="$escapedFormAction"&gt;
     ## If we don't receive a request parameter for the test name,
     ## we generate the input field so the user can select the test this execution is related to
     #if(!$doc.getObject('QA.TestClass'))
@@ -76,12 +85,12 @@
       : $doc.display('test', 'edit')
     #else
       ; &lt;label&gt;Test&lt;/label&gt;
-        &lt;p&gt;$doc.fullName&lt;/p&gt;
-        &lt;input type="hidden" name="QA.ExecutionClass_${object.number}_test" value="$doc.fullName"/&gt;
+        &lt;p&gt;$escapedTestName&lt;/p&gt;
+        &lt;input type="hidden" name="QA.ExecutionClass_${object.number}_test" value="$escapedTestName"/&gt;
     #end
     ; &lt;label&gt;Steps to Reproduce&lt;/label&gt;
     #if($doc.documentReference.name!='ExecutionAddSheet')
-    : {{include reference="$services.model.serialize($doc.documentReference)"/}}
+    : {{include reference="$escapedTestReference"/}}
     #end
     ; &lt;label&gt;Expected Results&lt;/label&gt;
     #if($doc.documentReference.name!='ExecutionAddSheet')
@@ -104,7 +113,7 @@
     &lt;div class="hidden"&gt;
       &lt;input type="hidden" name="form_token" value="$!{services.csrf.getToken()}"/&gt;
       &lt;input type="hidden" name="sheet" value="QA.ExecutionAddSheet"/&gt;
-      &lt;input type="hidden" name="QA.ExecutionClass_${object.number}_user" value="$object.getProperty('user').value"/&gt;
+      &lt;input type="hidden" name="QA.ExecutionClass_${object.number}_user" value="$escapedUser"/&gt;
       #set($dateFormat=$xwiki.getDocument('QA.ExecutionClass').getxWikiClass().get('date').getProperty('dateFormat').value)
       &lt;input type="hidden" name="QA.ExecutionClass_${object.number}_date" value="$escapetool.xml($datetool.format($dateFormat, $object.getProperty('date').value))"/&gt;
     &lt;/div&gt;
