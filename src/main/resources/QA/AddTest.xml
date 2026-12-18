@@ -52,22 +52,17 @@
   $response.sendRedirect($xwiki.getURL($targetDocReference, 'edit', "editor=inline&amp;template=QA.TestTemplate&amp;title=$escapetool.url($request.testName)&amp;parent=$escapetool.url($parentDocReference)&amp;form_token=$escapetool.url($services.csrf.token)"))
 #end
 
-{{html wiki="true"}}
-#set($spaceName = '')
-#if ("$!request.spaceName" != '' || $request.spaceName == '')
-  #set($spaceName = $request.spaceName)
-#end
+{{html clean="false"}}
 &lt;form action="" class="xform third" id="addTestForm"&gt;
-(((
-            ; &lt;label for="testName"&gt;$services.localization.render('qaapp.AddTest.testName.label')&lt;/label&gt;
-            : &lt;input type="text" id="testName" name="testName"/&gt;
-            ; &lt;label for="spaceName"&gt;$services.localization.render('qaapp.AddTest.testSpace.label')&lt;/label&gt;
-            : &lt;input id="spaceName" class="suggestSpaces" type="text" value="${spaceName}" id="spaceName" name="spaceName" autocomplete="off"&gt;
-
-            &lt;div class="xform buttons"&gt;
-            &lt;span class="buttonwrapper"&gt;&lt;input type="submit" value="$services.localization.render('qaapp.AddTest.button')" class="button"/&gt;&lt;/span&gt;
-            &lt;/div&gt;
-)))
+  &lt;dl&gt;
+    &lt;dt&gt;&lt;label for="testName"&gt;$escapetool.xml($services.localization.render('qaapp.AddTest.testName.label'))&lt;/label&gt;&lt;/dt&gt;
+    &lt;dd&gt;&lt;input type="text" id="testName" name="testName"/&gt;&lt;/dd&gt;
+    &lt;dt&gt;&lt;label for="spaceName"&gt;$escapetool.xml($services.localization.render('qaapp.AddTest.testSpace.label'))&lt;/label&gt;&lt;/dt&gt;
+    &lt;dd&gt;&lt;input type="text" id="spaceName" class="suggestSpaces" name="spaceName" value="$!escapetool.xml($request.spaceName)" autocomplete="off"/&gt;&lt;/dd&gt;
+  &lt;/dl&gt;
+  &lt;div class="buttons"&gt;
+    &lt;span class="buttonwrapper"&gt;&lt;input type="submit" value="$escapetool.xml($services.localization.render('qaapp.AddTest.button'))" class="button"/&gt;&lt;/span&gt;
+  &lt;/div&gt;
 &lt;/form&gt;
 {{/html}}
 {{/velocity}}</content>
