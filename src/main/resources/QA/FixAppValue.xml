@@ -51,7 +51,7 @@
     ## Set the new author
     #set($discard = $documentToClean.setAuthorReference($xcontext.context.getUserReference()))
     #set($discard = $xwiki.getXWiki().saveDocument($documentToClean, 'Added default value for application field',true, $xcontext.context))
-    1. update document [[$services.rendering.escape($documentToClean.prefixedFullName, 'xwiki/2.1')]]
+    1. update document [[$documentToClean.prefixedFullName]]
   #end
 #elseif ("$!request.start" != "" &amp;&amp; "$!request.limit" != "")
   #set($classNameToRemove = "QA.ExecutionClass")
@@ -106,11 +106,11 @@
       &lt;dt&gt;&lt;label&gt;Start:&lt;/label&gt;
           &lt;div class="xHint"&gt;The index on which to start, for paginated cleanup (leave emtpy for all documents).&lt;/div&gt;
       &lt;/dt&gt;
-      &lt;dd&gt;&lt;input type="text" name="start" value="$!escapetool.xml($request.start)" /&gt;&lt;/dd&gt;
+      &lt;dd&gt;&lt;input type="text" name="start" value="$!request.start" /&gt;&lt;/dd&gt;
       &lt;dt&gt;&lt;label&gt;Limit:&lt;/label&gt;
           &lt;div class="xHint"&gt;The number of documents to cleanup, for paginated cleanup (leave empty to get all documents).&lt;/div&gt;
       &lt;/dt&gt;
-      &lt;dd&gt;&lt;input type="text" name="limit" value="$!escapetool.xml($request.limit)" /&gt;&lt;/dd&gt;
+      &lt;dd&gt;&lt;input type="text" name="limit" value="$!request.limit" /&gt;&lt;/dd&gt;
     &lt;/dl&gt;
     &lt;input type="submit" class="button" value="Search documents" /&gt;
   &lt;/form&gt;
